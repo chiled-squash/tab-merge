@@ -1,0 +1,179 @@
+:root {
+  --md-sys-color-surface: #f8f9fa;
+  --md-sys-color-primary: #0b57d0;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-secondary-container: #c2e7ff;
+  --md-sys-color-on-secondary-container: #001d35;
+  --md-sys-color-surface-variant: #e1e3e1;
+  --md-sys-color-on-surface-variant: #444746;
+  --md-sys-elevation-1:
+    0 1px 2px 0 rgba(0, 0, 0, 0.3),
+    0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-sys-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-surface: #1f1f1f;
+    --md-sys-color-primary: #a8c7fa;
+    --md-sys-color-on-primary: #062e6f;
+    --md-sys-color-secondary-container: #004a77;
+    --md-sys-color-on-secondary-container: #c2e7ff;
+    --md-sys-color-surface-variant: #303134;
+    --md-sys-color-on-surface-variant: #e3e3e3;
+    --md-sys-elevation-1:
+      0 1px 3px 1px rgba(0, 0, 0, 0.3),
+      0 1px 2px 0 rgba(0, 0, 0, 0.45);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--md-sys-color-surface);
+  font-family:
+    "Google Sans",
+    "Roboto",
+    "PingFang SC",
+    "Microsoft YaHei",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.md3-filled-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 176px;
+  height: 44px;
+  padding: 0 24px 0 18px;
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color 200ms var(--md-sys-motion-standard),
+    color 200ms var(--md-sys-motion-standard),
+    box-shadow 200ms var(--md-sys-motion-standard),
+    transform 120ms var(--md-sys-motion-standard);
+}
+
+/* MD3 state layer */
+.md3-filled-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--md-sys-motion-standard);
+}
+
+.md3-filled-btn:hover {
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.md3-filled-btn:hover::before {
+  opacity: 0.08;
+}
+
+.md3-filled-btn:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.md3-filled-btn:focus-visible::before {
+  opacity: 0.1;
+}
+
+.md3-filled-btn:active {
+  box-shadow: none;
+}
+
+.md3-filled-btn:active::before {
+  opacity: 0.12;
+}
+
+.md3-filled-btn:disabled {
+  cursor: default;
+}
+
+/* Feedback tonal states */
+.md3-filled-btn.is-merged {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.md3-filled-btn.is-clean {
+  background-color: var(--md-sys-color-surface-variant);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.md3-btn-icon,
+.md3-btn-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+.md3-btn-icon svg {
+  display: block;
+}
+
+/* MD3 Ripple */
+.md3-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.2;
+  transform: scale(0);
+  pointer-events: none;
+  animation: md3-ripple-expand 480ms var(--md-sys-motion-standard) forwards;
+}
+
+@keyframes md3-ripple-expand {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md3-filled-btn,
+  .md3-filled-btn::before {
+    transition: none;
+  }
+
+  .md3-ripple {
+    display: none;
+  }
+}
